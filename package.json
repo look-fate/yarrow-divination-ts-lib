@@ -1,0 +1,47 @@
+{
+  "name": "yarrow-divination",
+  "version": "1.0.0",
+  "description": "I Ching divination library based on traditional Dayan method (大衍筮法)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "tsc --watch",
+    "build": "tsc",
+    "prepublishOnly": "pnpm run build",
+    "test": "node --test"
+  },
+  "keywords": [
+    "i-ching",
+    "iching",
+    "divination",
+    "hexagram",
+    "chinese-philosophy",
+    "dayan",
+    "yarrow",
+    "周易",
+    "占卜",
+    "卦象"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^25.0.7",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
