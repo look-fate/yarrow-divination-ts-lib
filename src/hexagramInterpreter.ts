@@ -7,63 +7,20 @@
 
 import type { Hexagram, HexagramData, HexagramResult, InterpretationResult } from './types.js';
 import { BINARY_TO_NUMBER } from './types.js';
-import * as fs from 'fs';
-import * as path from 'path';
+import { hexagramsData } from './hexagramsData.js';
 
 export class HexagramInterpreter {
   private hexagramsData: Record<string, Hexagram> = {};
 
   /**
    * Initialize the hexagram interpreter
-   * @param dataPath - Path to hexagram data JSON file (optional)
+   * @param data - Hexagram data object (optional, defaults to built-in data)
    */
-  constructor(dataPath?: string) {
-    if (dataPath) {
-      this.loadDataSync(dataPath);
-    } else {
-      // Try to load from default location
-      this.loadDataFromDefault();
-    }
-  }
-
-  /**
-   * Load hexagram data from default location
-   */
-  private loadDataFromDefault(): void {
-    try {
-      // Try to load from project root or src directory
-      const possiblePaths = [
-        path.join(process.cwd(), 'hexagrams_data.json'),
-        path.join(process.cwd(), 'src', 'hexagrams_data.json'),
-        path.join(__dirname, '..', 'hexagrams_data.json'),
-        path.join(__dirname, 'hexagrams_data.json'),
-      ];
-
-      for (const p of possiblePaths) {
-        if (fs.existsSync(p)) {
-          const data = JSON.parse(fs.readFileSync(p, 'utf-8')) as HexagramData;
-          this.hexagramsData = data.hexagrams || {};
-          return;
-        }
-      }
-
-      console.warn('Warning: Could not find hexagrams_data.json in default locations');
-    } catch (error) {
-      console.warn('Warning: Could not load hexagram data from default location');
-    }
-  }
-
-  /**
-   * Load hexagram data synchronously
-   */
-  loadDataSync(dataPath: string): void {
-    try {
-      const resolvedPath = path.resolve(dataPath);
-      const fileContent = fs.readFileSync(resolvedPath, 'utf-8');
-      const data: HexagramData = JSON.parse(fileContent);
+  constructor(data?: HexagramData) {
+    if (data) {
       this.hexagramsData = data.hexagrams || {};
-    } catch (error) {
-      console.error(`Error loading hexagram data: ${error}`);
+    } else {
+      this.hexagramsData = hexagramsData.hexagrams || {};
     }
   }
 

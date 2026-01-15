@@ -1,6 +1,6 @@
 {
   "name": "yarrow-divination",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "I Ching divination library based on traditional Dayan method (大衍筮法)",
   "type": "module",
   "main": "./dist/index.js",

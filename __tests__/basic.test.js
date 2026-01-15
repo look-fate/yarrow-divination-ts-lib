@@ -8,7 +8,7 @@ import assert from 'node:assert';
 test('I Ching library basic functionality', async () => {
   console.log('\nTesting I Ching library...\n');
 
-  const iching = new IChing(false, './hexagrams_data.json');
+  const iching = new IChing(false);
   const result = await iching.quickDivine();
 
   // Verify result structure
@@ -39,7 +39,7 @@ test('I Ching library basic functionality', async () => {
 });
 
 test('Quick divination with question', async () => {
-  const iching = new IChing(false, './hexagrams_data.json');
+  const iching = new IChing(false);
   const result = await iching.quickDivine("What about my future?");
 
   assert.ok(result, 'Result should exist');

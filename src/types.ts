@@ -52,10 +52,19 @@ export interface Hexagram {
 }
 
 /**
- * Hexagram data containing all 64 hexagrams
+ * Trigram information
+ */
+export interface TrigramInfo {
+  symbol: string;
+  element: string;
+}
+
+/**
+ * Hexagram data containing all 64 hexagrams and trigram info
  */
 export interface HexagramData {
   hexagrams: Record<string, Hexagram>;
+  trigrams?: Record<string, TrigramInfo>;
 }
 
 /**

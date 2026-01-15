@@ -7,7 +7,7 @@
 
 import { DayanDivination } from './dayanDivination.js';
 import { HexagramInterpreter } from './hexagramInterpreter.js';
-import type { HexagramResult, InterpretationResult } from './types.js';
+import type { HexagramData, HexagramResult, InterpretationResult } from './types.js';
 
 export class IChing {
   private divination: DayanDivination;
@@ -17,15 +17,11 @@ export class IChing {
   /**
    * Initialize the I Ching divination system
    * @param verbose - Whether to display detailed process
-   * @param dataPath - Path to hexagram data JSON file (optional)
+   * @param data - Hexagram data object (optional, defaults to built-in data)
    */
-  constructor(verbose = true, dataPath?: string) {
+  constructor(verbose = true, data?: HexagramData) {
     this.divination = new DayanDivination(verbose);
-    if (dataPath) {
-      this.interpreter = new HexagramInterpreter(dataPath);
-    } else {
-      this.interpreter = new HexagramInterpreter();
-    }
+    this.interpreter = new HexagramInterpreter(data);
     this.verbose = verbose;
   }
 

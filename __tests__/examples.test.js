@@ -12,7 +12,7 @@ test('Example 1: Basic divination', async () => {
   console.log('\nExample 1: Basic Divination');
   console.log('='.repeat(60));
 
-  const iching = new IChing(false, './hexagrams_data.json');
+  const iching = new IChing(false);
   const result = await iching.quickDivine("What does the future hold for me?");
 
   assert.ok(result, 'Result should exist');
@@ -33,7 +33,7 @@ test('Example 2: Quick divination', async () => {
   console.log('\nExample 2: Quick Divination');
   console.log('='.repeat(60));
 
-  const iching = new IChing(false, './hexagrams_data.json');
+  const iching = new IChing(false);
   const result = await iching.quickDivine("Should I pursue this opportunity?");
 
   assert.ok(result, 'Result should exist');
@@ -77,7 +77,7 @@ test('Example 4: Interpreter only', async () => {
   console.log('\nExample 4: Interpreter Only');
   console.log('='.repeat(60));
 
-  const interpreter = new HexagramInterpreter('./hexagrams_data.json');
+  const interpreter = new HexagramInterpreter();
 
   // Test getting hexagram by binary
   const hexagram = interpreter.getHexagramByBinary('111111');
@@ -109,7 +109,7 @@ test('Example 5: Custom hexagram', async () => {
   console.log('\nExample 5: Custom Hexagram');
   console.log('='.repeat(60));
 
-  const iching = new IChing(false, './hexagrams_data.json');
+  const iching = new IChing(false);
 
   // Simulate a custom divination result
   const customResult = {
@@ -141,7 +141,7 @@ test('Example 6: Batch divination', async () => {
   console.log('\nExample 6: Batch Divination');
   console.log('='.repeat(60));
 
-  const iching = new IChing(false, './hexagrams_data.json');
+  const iching = new IChing(false);
   const questions = [
     "What about my career?",
     "What about my health?",
